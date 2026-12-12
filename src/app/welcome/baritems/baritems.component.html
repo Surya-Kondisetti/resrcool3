@@ -1,6 +1,6 @@
 <div class="category-container">
   <div class="category-wrapper">
-    <div class="category-item text-center" *ngFor="let item of categories" routerLink="/product-list">
+    <div class="category-item text-center" *ngFor="let item of categories" [routerLink]="['/product-list']" [queryParams]="{ category: item.filterCategory }">
       <div class="circle-img">
         <img [src]="item.image" [alt]="item.name" />
       </div>

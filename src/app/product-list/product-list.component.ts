@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { Router, NavigationExtras } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, NavigationExtras } from '@angular/router';
 import { ProductService } from '../service/product.service';
 import { Product } from '../models/product';
 
@@ -8,7 +8,7 @@ import { Product } from '../models/product';
   templateUrl: './product-list.component.html',
   styleUrls: ['./product-list.component.css']
 })
-export class ProductListComponent {
+export class ProductListComponent implements OnInit {
   products: Product[] = [];
   filtered: Product[] = [];
   searchKey: string = "";
@@ -35,10 +35,26 @@ export class ProductListComponent {
 
   constructor(
     private productService: ProductService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {
     this.products = this.productService.getProducts();
     this.filtered = [...this.products];
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      const rawCat = (params['category'] || '').toString().trim().toLowerCase();
+      if (rawCat) {
+        const matched = this.categories.find(
+          c => c.toLowerCase() === rawCat || `${c.toLowerCase()}s` === rawCat
+        );
+        this.selectedCategories = matched ? [matched] : [];
+      } else {
+        this.selectedCategories = [];
+      }
+      this.filterProducts();
+    });
   }
 
 
@@ -215,6 +231,9 @@ export class ProductListComponent {
     this.selectedRating = null;
     this.minPrice = null;
     this.maxPrice = null;
+    if (this.route.snapshot.queryParams['category']) {
+      this.router.navigate(['/product-list']);
+    }
     this.filterProducts();
   }
 

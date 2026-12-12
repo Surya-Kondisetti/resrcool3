@@ -392,7 +392,7 @@ export class ProductService {
       }
     }, {
       id: 9,
-      name: "Emerald Sofa (Blue Color)",
+      name: "Emerald Sofa",
       price: 16000,
       mrp: 32000,
       discountPercent: 50,
@@ -442,7 +442,7 @@ export class ProductService {
     },
     {
       id: 10,
-      name: "Diamond Sofa (Yellow Color)",
+      name: "Diamond Sofa",
       price: 36000,
       mrp: 72000,
       discountPercent: 50,
@@ -490,7 +490,7 @@ export class ProductService {
     },
     {
       id: 11,
-      name: "Sapphire Sofa (Brown Color)",
+      name: "Sapphire Sofa",
       price: 36000,
       mrp: 72000,
       discountPercent: 50,
@@ -540,7 +540,7 @@ export class ProductService {
     },
     {
       id: 12,
-      name: "Ruby Sofa (Grey Color)",
+      name: "Ruby Sofa",
       price: 18000,
       mrp: 36000,
       discountPercent: 50,

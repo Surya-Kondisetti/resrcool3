@@ -8,8 +8,8 @@ import { Component } from '@angular/core';
 export class BaritemsComponent {
 
   categories = [
-    { name: 'Mattress', image: 'assets/Rest Cool/Mattress/1/1_4.png' },
-    { name: 'Sofas', image: 'assets/Products/2.png' },
-    { name: 'Pillows', image: 'assets/Rest Cool/Pillows/Fiber Pillows/Fiber_Pillows_1.png' }
+    { name: 'Mattress', filterCategory: 'Mattress', image: 'assets/Rest Cool/Mattress/1/1_4.png' },
+    { name: 'Sofas', filterCategory: 'Sofa', image: 'assets/Products/2.png' },
+    { name: 'Pillows', filterCategory: 'Pillows', image: 'assets/Rest Cool/Pillows/Fiber Pillows/Fiber_Pillows_1.png' }
   ];
 }
