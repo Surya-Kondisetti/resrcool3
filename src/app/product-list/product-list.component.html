@@ -1,0 +1,127 @@
+<div class="product-list-page">
+  <div class="container1">
+    <!-- Mobile/Tablet Filter Toggle -->
+    <div class="mobile-filter-bar d-lg-none">
+      <button type="button" class="btn btn-outline-primary filter-toggle-btn" (click)="toggleMobileFilters()">
+        <i class="bi bi-funnel me-2"></i>
+        {{ showMobileFilters ? 'Hide Filters' : 'Show Filters' }}
+      </button>
+    </div>
+
+    <!-- Filter Sidebar -->
+    <aside class="filter-section" [class.mobile-open]="showMobileFilters">
+      <div class="filter-header-row">
+        <h3>Filters</h3>
+        <button type="button" class="btn-close d-lg-none" aria-label="Close filters" (click)="toggleMobileFilters()"></button>
+      </div>
+
+      <!-- Category filter -->
+      <div class="filter-group">
+        <label class="group-title">Category</label>
+        <div class="checkbox-list">
+          <label class="subtitle" *ngFor="let cat of categories">
+            <input
+              type="checkbox"
+              [checked]="selectedCategories.includes(cat)"
+              (change)="toggleCategory(cat)"
+            >
+            <span>{{ cat }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dimensions filter -->
+      <div class="filter-group">
+        <label class="group-title">Dimensions</label>
+        <div class="checkbox-list checkbox-grid">
+          <label class="subtitle" *ngFor="let dim of dimensions">
+            <input
+              type="checkbox"
+              [checked]="selectedDimensions.includes(dim)"
+              (change)="toggleDimension(dim)"
+            >
+            <span>{{ dim }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Inches filter -->
+      <div class="filter-group">
+        <label class="group-title">Inches</label>
+        <div class="checkbox-list">
+          <label class="subtitle" *ngFor="let inch of inches">
+            <input
+              type="checkbox"
+              [checked]="selectedInches.includes(inch)"
+              (change)="toggleInch(inch)"
+            >
+            <span>{{ inch }}</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline-secondary w-100 mt-2" (click)="resetFilters()">
+        Clear All
+      </button>
+    </aside>
+
+    <!-- Products Section -->
+    <div class="products-section">
+      <!-- Products Header -->
+      <div class="products-header">
+        <h2>Best Furnishing Products</h2>
+        <select aria-label="Sort products">
+          <option>New Products</option>
+        </select>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid">
+        <div
+          *ngFor="let product of paginatedProducts"
+          class="product-card"
+        >
+          <div class="badge" *ngIf="product.rating !== undefined">
+            {{ product.rating.toFixed(1) }} ★
+          </div>
+
+          <div class="product-img">
+            <img
+              [src]="product.imageUrl"
+              [alt]="product.name"
+            >
+          </div>
+
+          <div class="product-title">
+            {{ product.name }}
+          </div>
+
+          <div class="product-price">
+            <span class="mrp-price" *ngIf="getProductMrp(product) as mrp">₹{{ mrp.toLocaleString('en-IN') }}</span>
+            <span class="sale-price">₹{{ getProductPrice(product).toFixed(2) }}</span>
+            <span class="discount-tag" *ngIf="product.discountPercent">{{ product.discountPercent }}% OFF</span>
+          </div>
+
+          <button type="button" (click)="viewProductDetails(product.id)">
+            + Explore
+          </button>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="totalPages > 0">
+        <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="prevPage()">Previous</button>
+        <button
+          type="button"
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          class="page-btn page"
+          [class.active]="currentPage === i + 1"
+          (click)="goToPage(i + 1)"
+        >
+          {{ i + 1 }}
+        </button>
+        <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">Next</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<div class="container1">
+  <!-- Instant In-Page Payment Confirmation Banner -->
+  <div class="payment-status-banner" *ngIf="paymentSuccessData">
+    <div class="status-icon">🎉</div>
+    <div>
+      <h4>Payment Successful!</h4>
+      <p class="mb-0">
+        Order <strong>#{{ paymentSuccessData.orderId }}</strong> • Payment ID: <code>{{ paymentSuccessData.paymentId }}</code> • ₹{{ paymentSuccessData.totalPrice }}
+      </p>
+    </div>
+  </div>
+
+  <div class="cart-hero-frame">
+    <div class="card">
+      <div class="card-left">
+        <h2>Checkout Details</h2>
+
+        <!-- Login gate: payment is only available when logged in -->
+        <div *ngIf="!isLoggedIn" class="login-required-box">
+          <h4>Login Required to Pay</h4>
+          <p class="login-required-text">
+            Please log in or create an account before completing your payment. Your shopping bag items stay saved.
+          </p>
+          <button type="button" (click)="goToLogin()">Login to Continue</button>
+          <button type="button" class="btn-secondary-outline" (click)="goToRegister()">Create Account</button>
+        </div>
+
+        <div class="checkout-form-container" *ngIf="isLoggedIn">
+          <form>
+            <label for="name">Name</label>
+            <input type="text" id="name" [(ngModel)]="customerName" [ngModelOptions]="{standalone: true}" placeholder="Name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" [(ngModel)]="customerEmail" [ngModelOptions]="{standalone: true}" placeholder="Email">
+
+            <label for="phone">Phone Number</label>
+            <div class="phone-input-group">
+              <select id="countryCode" [(ngModel)]="selectedCountryCode" [ngModelOptions]="{standalone: true}">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+965">🇰🇼 +965</option>
+                <option value="+974">🇶🇦 +974</option>
+                <option value="+968">🇴🇲 +968</option>
+                <option value="+973">🇧🇭 +973</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+64">🇳🇿 +64</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+60">🇲🇾 +60</option>
+                <option value="+62">🇮🇩 +62</option>
+                <option value="+63">🇵🇭 +63</option>
+                <option value="+66">🇹🇭 +66</option>
+                <option value="+84">🇻🇳 +84</option>
+                <option value="+86">🇨🇳 +86</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+82">🇰🇷 +82</option>
+                <option value="+852">🇭🇰 +852</option>
+                <option value="+886">🇹🇼 +886</option>
+                <option value="+92">🇵🇰 +92</option>
+                <option value="+880">🇧🇩 +880</option>
+                <option value="+94">🇱🇰 +94</option>
+                <option value="+977">🇳🇵 +977</option>
+                <option value="+27">🇿🇦 +27</option>
+                <option value="+234">🇳🇬 +234</option>
+                <option value="+254">🇰🇪 +254</option>
+                <option value="+20">🇪🇬 +20</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+39">🇮🇹 +39</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+351">🇵🇹 +351</option>
+                <option value="+31">🇳🇱 +31</option>
+                <option value="+32">🇧🇪 +32</option>
+                <option value="+41">🇨🇭 +41</option>
+                <option value="+43">🇦🇹 +43</option>
+                <option value="+46">🇸🇪 +46</option>
+                <option value="+47">🇳🇴 +47</option>
+                <option value="+45">🇩🇰 +45</option>
+                <option value="+358">🇫🇮 +358</option>
+                <option value="+7">🇷🇺 +7</option>
+                <option value="+48">🇵🇱 +48</option>
+                <option value="+90">🇹🇷 +90</option>
+                <option value="+98">🇮🇷 +98</option>
+                <option value="+964">🇮🇶 +964</option>
+                <option value="+961">🇱🇧 +961</option>
+                <option value="+962">🇯🇴 +962</option>
+                <option value="+972">🇮🇱 +972</option>
+                <option value="+55">🇧🇷 +55</option>
+                <option value="+52">🇲🇽 +52</option>
+                <option value="+54">🇦🇷 +54</option>
+                <option value="+56">🇨🇱 +56</option>
+                <option value="+57">🇨🇴 +57</option>
+              </select>
+              <input type="tel" id="phone" [(ngModel)]="phoneNumber" [ngModelOptions]="{standalone: true}" placeholder="Enter phone number">
+            </div>
+            <small class="phone-hint">Select country and enter phone number (digits only)</small>
+
+            <!-- Direct address entry for logged-in users -->
+            <div>
+              <label for="pincode">Pincode</label>
+              <input type="text" id="pincode" [(ngModel)]="customerPincode" [ngModelOptions]="{standalone: true}" placeholder="Pincode">
+              <label for="state">State</label>
+              <input type="text" id="state" [(ngModel)]="customerState" [ngModelOptions]="{standalone: true}" placeholder="State">
+              <label for="country">Country</label>
+              <input type="text" id="country" [(ngModel)]="customerCountry" [ngModelOptions]="{standalone: true}" placeholder="Country">
+              <label for="address">Address</label>
+              <textarea id="address" [(ngModel)]="customerAddress" [ngModelOptions]="{standalone: true}" placeholder="Full Address"></textarea>
+              <label for="secondaryPhone">Secondary Phone Number (Optional)</label>
+              <input type="text" id="secondaryPhone" [(ngModel)]="customerSecondaryPhone" [ngModelOptions]="{standalone: true}" placeholder="Secondary Phone Number">
+              <hr />
+              <button type="button" (click)="proceedToPayment($event)">Proceed to Payment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <div class="shopping-bag">
+          <h3>Shopping Bag ({{ cartItems.length }} Items)</h3>
+          <div class="bag-table-header">
+            <span>Product</span>
+            <span>Quantity</span>
+            <span>Price</span>
+          </div>
+
+          <div *ngFor="let item of cartItems" class="cart-item-row">
+            <div class="cart-item-product">
+              <img [src]="item.product.images ? item.product.images[0] : item.product.imageUrl" [alt]="item.product.name" class="cart-item-image">
+              <div class="cart-item-name">
+                <span class="item-title">{{ item.product.name }}</span>
+                <span *ngIf="item.selectedSize" class="item-size">{{ item.selectedSize }}</span>
+              </div>
+            </div>
+            <div class="quantity-controls">
+              <button type="button" class="qty-btn" (click)="updateQuantity(item.product.id, item.quantity - 1, item.selectedSize)">-</button>
+              <span class="qty-display">{{ item.quantity }}</span>
+              <button type="button" class="qty-btn" (click)="updateQuantity(item.product.id, item.quantity + 1, item.selectedSize)">+</button>
+            </div>
+            <div class="item-total-price">₹{{ getItemTotal(item) | number }}</div>
+          </div>
+
+          <hr class="bag-divider">
+
+          <div class="bag-summary">
+            <div>
+              <span>Sub-Total</span>
+              <span>₹{{ getTotalPrice() | number }}</span>
+            </div>
+            <div>
+              <span>Shipping</span>
+              <span class="free-shipping">Free</span>
+            </div>
+            <div class="total-row">
+              <span>Total</span>
+              <span>₹{{ getTotalPrice() | number }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

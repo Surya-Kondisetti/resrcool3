@@ -1,0 +1,16 @@
+<div class="promo-container d-flex flex-wrap justify-content-center gap-4 py-4">
+  <!-- Offer Box 1 -->
+  <div class="offer-box light">
+    <h5>Up to 10% off on <br /> Credit Cards.</h5>
+    <a href="#" class="explore-link">Explore</a>
+    <div class="bank-logos d-flex justify-content-center gap-3 mt-3">
+      <img *ngFor="let logo of bankLogos" [src]="logo" class="bank-icon" />
+    </div>
+  </div>
+
+  <!-- Offer Box 2 -->
+  <div class="offer-box dark text-white">
+    <h5>Free Kitchen Furniture <br /> for every 100th customer</h5>
+    <a href="#" class="explore-link text-primary">Know More</a>
+  </div>
+</div>

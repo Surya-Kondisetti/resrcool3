@@ -1,0 +1,9 @@
+<!-- app.component.html -->
+<app-preloader *ngIf="!loaded"></app-preloader>
+<div *ngIf="loaded" class="app-shell">
+  <app-navbar></app-navbar>
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Kumbh Sans', sans-serif;
+}
+
+.product-details-page {
+  font-family: 'Kumbh Sans', sans-serif;
+}
+
+.breadcrumb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.main-product-image {
+  height: 400px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.thumb-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.details-tabs .nav-link {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.size-btn {
+  font-size: 0.88rem;
+  white-space: normal;
+}
+
+.thickness-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 991.98px) {
+  .main-product-image {
+    height: 320px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .main-product-image {
+    height: 250px;
+  }
+
+  .thumb-img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .action-bar .btn {
+    flex: 1 1 auto;
+  }
+}

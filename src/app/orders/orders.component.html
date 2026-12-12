@@ -1,0 +1,46 @@
+<div class="container py-4 py-md-5 orders-page">
+  <h2 class="mb-4 fw-semibold">Your Orders</h2>
+  <div *ngIf="loading" class="text-muted">Loading orders...</div>
+  <div *ngIf="!loading && orders.length === 0" class="alert alert-info">No orders found for your account.</div>
+  <div *ngIf="!loading && orders.length > 0">
+    <div class="card mb-3 shadow-sm order-card" *ngFor="let order of orders">
+      <div class="card-body p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <div class="order-meta">
+            <h5 class="card-title order-id">Order #{{ order.orderId || order.id }}</h5>
+            <p class="card-text text-muted mb-1">Placed: {{ order.createdAt | date:'medium' }}</p>
+            <p class="card-text mb-1">Items: {{ order.items?.length || order.itemCount }}</p>
+            <p class="card-text mb-1 order-payment" *ngIf="order.paymentId">Payment ID: {{ order.paymentId }}</p>
+            <p class="card-text mb-0 text-muted small" *ngIf="order.customer || order.deliveryAddress">
+              Address: {{ getDeliveryAddress(order) }}
+            </p>
+          </div>
+          <div class="text-start text-sm-end">
+            <h4 class="text-primary mb-1">₹{{ order.totalPrice }}</h4>
+            <span class="badge bg-light text-dark border text-uppercase">{{ order.status }}</span>
+          </div>
+        </div>
+        <div class="mt-3" *ngIf="order.items && order.items.length > 0">
+          <h6>Order Items:</h6>
+          <ul class="list-unstyled mb-0">
+            <li *ngFor="let item of order.items" class="border-bottom pb-2 mb-2">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <img [src]="getItemImage(item)" [alt]="getItemName(item)" class="order-item-img" />
+                  <div class="min-w-0">
+                    <div class="item-name fw-medium">{{ getItemName(item) }} (Qty: {{ item.quantity }})</div>
+                    <div class="d-flex flex-wrap gap-1 mt-1">
+                      <span class="badge bg-info-subtle text-info-emphasis">{{ getItemCategory(item) }}</span>
+                      <span class="badge bg-secondary-subtle text-secondary-emphasis" *ngIf="item.selectedSize">{{ item.selectedSize }}</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="fw-semibold">₹{{ getItemPrice(item) }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

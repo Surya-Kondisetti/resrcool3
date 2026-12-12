@@ -1,0 +1,13 @@
+<div class="image-grid">
+  <div class="gallery-row gallery-row-top">
+    <div class="img-box" *ngFor="let img of topRowImages">
+      <img [src]="img" alt="Top Image" />
+    </div>
+  </div>
+
+  <div class="gallery-row gallery-row-bottom">
+    <div class="img-box" *ngFor="let img of bottomRowImages">
+      <img [src]="img" alt="Bottom Image" />
+    </div>
+  </div>
+</div>

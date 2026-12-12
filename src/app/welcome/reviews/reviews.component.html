@@ -1,0 +1,68 @@
+<div class="review-page">
+  <section>
+    <div class="heading-row">
+      <h4 class="heading-text">Review Customers</h4>
+      <div class="heading-line"></div>
+      <div class="review-top-bar">
+        <select class="review-sort">
+          <option>New Reviews</option>
+          <option>Top Reviews</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="review-content">
+      <!-- Summary Section -->
+      <div class="review-summary">
+        <div class="rating-number">⭐ 5.0 <span>/ 5.0</span></div>
+        <div class="rating-label">100 Rates • 75 Reviews</div>
+
+        <div class="rating-bars" *ngFor="let star of stars">
+          <div class="star-label"><span style="color: yellow;">★</span>{{ star }}</div>
+          <div class="bar-container">
+            <div class="bar-fill" [style.width.%]="getStarPercentage(star)"></div>
+          </div>
+          <div class="count">{{ starCounts[star.toString()] }}</div>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="review-cards">
+        <div class="review-card" *ngFor="let review of paginatedReviews">
+          <div class="card-header">
+            <div class="user-initial">{{ review.name.charAt(0) }}</div>
+            <div>
+              <h4>{{ review.name }}</h4>
+              <div class="stars"><span class="users-stars">{{review.rating}}</span>{{review.stars}}</div>
+            </div>
+            <div class="menu-dot">⋮</div>
+          </div>
+          <p class="card-description">{{ review.message }}</p>
+
+          <div class="review-icons">
+            <div class="icon-box" *ngFor="let image of review.images; let i = index">
+              <img [src]="image" [alt]="'Review image ' + (i + 1)" width="80px" height="60px" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-link" [disabled]="currentPage === 1" (click)="previousPage()">
+            <i class="bi bi-arrow-left-short"></i> Previous
+          </button>
+
+          <ng-container *ngFor="let p of [].constructor(totalPages()); let i = index">
+            <button class="page-number" [class.active]="currentPage === i + 1" (click)="goToPage(i + 1)">
+              {{ i + 1 }}
+            </button>
+          </ng-container>
+
+          <button class="page-link" [disabled]="currentPage === totalPages()" (click)="nextPage()">
+            Next <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

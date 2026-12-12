@@ -1,0 +1,20 @@
+<section class="faq-section">
+  <h2 class="title">FREQUENTLY ASKED QUESTIONS</h2>
+
+  <div class="faq-container">
+    <div
+      class="faq-item"
+      *ngFor="let faq of faqs; let i = index"
+      [class.open]="faq.open"
+      (click)="toggleFaq(i)"
+    >
+      <div class="faq-question">
+        <span>{{ faq.question }}</span>
+        <span class="toggle-icon">{{ faq.open ? '−' : '+' }}</span>
+      </div>
+      <div class="faq-answer" *ngIf="faq.open">
+        {{ faq.answer }}
+      </div>
+    </div>
+  </div>
+</section>

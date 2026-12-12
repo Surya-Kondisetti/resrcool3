@@ -1,0 +1,14 @@
+.profile-page {
+  min-height: calc(100vh - 200px);
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.profile-card,
+.order-card {
+  border-radius: 12px;
+}
+
+.profile-email,
+.order-id {
+  overflow-wrap: anywhere;
+}

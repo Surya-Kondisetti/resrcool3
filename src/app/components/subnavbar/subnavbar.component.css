@@ -1,0 +1,57 @@
+.subnavbar {
+  width: 100%;
+  background: #ffffff;
+}
+
+.col-md-12 {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 5px 0;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.col-md-12 li {
+  list-style: none;
+}
+
+.col-md-12 li a {
+  text-transform: none;
+  color: #838B9C;
+  text-decoration: none;
+  font-family: "Cabin", sans-serif;
+  font-size: 1rem;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.col-md-12 li a:hover {
+  color: #111;
+}
+
+@media (max-width: 991.98px) {
+  .col-md-12 {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.25rem;
+    padding: 6px 12px;
+    scrollbar-width: thin;
+  }
+
+  .row {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .col-md-12 {
+    gap: 1rem;
+    padding: 6px 10px;
+  }
+
+  .col-md-12 li a {
+    font-size: 0.9rem;
+  }
+}

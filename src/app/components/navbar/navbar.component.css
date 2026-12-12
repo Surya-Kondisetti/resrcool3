@@ -1,0 +1,254 @@
+/* 🌟 Base Styling */
+.rounded-navbar {
+  border-radius: 40px;
+  margin: 12px 20px;
+  padding: 8px 16px;
+  background-color: #f6f7f8 !important;
+  position: relative;
+  z-index: 1030;
+}
+
+.logo-img {
+  height: 68px;
+  margin: 2px 12px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links-list {
+  gap: 1.5rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #333 !important;
+  font-size: 16px;
+  font-family: "Kumbh Sans", sans-serif;
+  white-space: nowrap;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #0099ff !important;
+  text-shadow: 0px 0px 6px rgba(0, 153, 255, 0.35);
+}
+
+.active-link {
+  color: #0099ff !important;
+  font-weight: 600;
+}
+
+/* 🌟 Search Bar */
+.search-bar {
+  background-color: #ebebeb;
+  border-radius: 30px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 155px;
+  font-size: 15px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+/* 🌟 Cart & Badge */
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px !important;
+}
+
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: #0099ff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mobile-cart-link {
+  font-size: 1.25rem;
+  padding: 6px 8px !important;
+}
+
+/* 🌟 Navbar Toggler */
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,0.8)' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* 🌟 Desktop & Laptop (≥992px) */
+@media (min-width: 992px) {
+  .offcanvas {
+    visibility: visible !important;
+    position: static !important;
+    transform: none !important;
+    background-color: transparent !important;
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+    flex-grow: 1;
+    box-shadow: none !important;
+  }
+
+  .offcanvas-body {
+    padding: 0;
+    overflow: visible;
+    gap: 1rem;
+  }
+
+  .offcanvas-header,
+  .btn-close {
+    display: none;
+  }
+}
+
+/* Compact Laptop View (992px – 1240px) */
+@media (min-width: 992px) and (max-width: 1240px) {
+  .rounded-navbar {
+    margin: 10px 14px;
+    padding: 6px 12px;
+    border-radius: 30px;
+  }
+
+  .logo-img {
+    height: 54px;
+    margin: 2px 6px;
+  }
+
+  .nav-links-list {
+    gap: 0.65rem;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    padding-left: 0.45rem !important;
+    padding-right: 0.45rem !important;
+  }
+
+  .search-bar {
+    padding: 7px 11px;
+  }
+
+  .search-bar input {
+    width: 115px;
+    font-size: 14px;
+  }
+}
+
+/* Large Laptop / Desktop (1241px – 1440px) */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .nav-links-list {
+    gap: 1.1rem;
+  }
+
+  .search-bar input {
+    width: 140px;
+  }
+}
+
+/* 🌟 Tablets & Mobile Drawer (≤991.98px) */
+@media (max-width: 991.98px) {
+  .rounded-navbar {
+    margin: 10px 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+
+  .logo-img {
+    height: 56px;
+    margin: 2px 6px;
+  }
+
+  .offcanvas {
+    background-color: #fff !important;
+    max-width: 320px;
+    width: 82vw !important;
+  }
+
+  .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .nav-links-list {
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .nav-links-list .nav-link {
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .nav-links-list .nav-link:hover,
+  .nav-links-list .active-link {
+    background-color: #f0f6ff;
+  }
+
+  .nav-actions {
+    width: 100%;
+    padding-top: 0.75rem;
+    border-top: 1px solid #eceff3;
+  }
+
+  .search-bar {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+}
+
+/* Mobiles (≤575.98px) */
+@media (max-width: 575.98px) {
+  .rounded-navbar {
+    margin: 8px 10px;
+    padding: 4px 6px;
+    border-radius: 16px;
+  }
+
+  .logo-img {
+    height: 46px;
+    margin: 2px 4px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+}
+
+/* Extra Small (≤400px) */
+@media (max-width: 400px) {
+  .logo-img {
+    height: 40px;
+  }
+
+  .search-bar input {
+    font-size: 13px;
+  }
+}

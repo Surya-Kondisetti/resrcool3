@@ -1,0 +1,30 @@
+<div class="container py-4 py-md-5 register-page">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+      <div class="card shadow-sm border-0 register-card">
+        <div class="card-body p-4 p-md-5">
+          <h3 class="text-center mb-4 fw-semibold">Register</h3>
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" [(ngModel)]="name" name="name" placeholder="Enter your name" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" [(ngModel)]="email" name="email" placeholder="Enter your email" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" [(ngModel)]="password" name="password" placeholder="Create a password" />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control" [(ngModel)]="phone" name="phone" placeholder="Enter phone number" />
+            </div>
+            <button type="button" class="btn btn-primary w-100 py-2" (click)="register()">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

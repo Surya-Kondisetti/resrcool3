@@ -1,0 +1,146 @@
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 5% 0;
+  background-color: #ffffff;
+}
+
+.top-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.top-title {
+  flex: 1 1 42%;
+  padding-bottom: 3rem;
+}
+
+.top-title h1 {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  margin: 0;
+  line-height: 1.3;
+  color: #333;
+  text-transform: uppercase;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.top-title .highlight {
+  color: #003087;
+  font-weight: 600;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.top-images {
+  margin-top: 1.5rem;
+}
+
+.top-images img {
+  object-fit: contain;
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+}
+
+.top-image {
+  flex: 1 1 55%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.top-image img {
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 520px;
+  height: auto;
+  display: block;
+}
+
+.bottom-selection {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background-color: #092A5E;
+  z-index: 1;
+}
+
+/* Laptop (992px – 1366px) */
+@media (min-width: 992px) and (max-width: 1366px) {
+  .hero-section {
+    padding: 2rem 4% 0;
+  }
+
+  .top-image img {
+    max-height: 440px;
+  }
+}
+
+/* Tablet & Mobile (≤991.98px) */
+@media (max-width: 991.98px) {
+  .hero-section {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .top-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .top-title {
+    flex: none;
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .top-images {
+    display: flex;
+    justify-content: center;
+  }
+
+  .top-images img {
+    max-width: 220px;
+  }
+
+  .top-image {
+    flex: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .top-image img {
+    max-width: 90%;
+    max-height: 360px;
+  }
+
+  .bottom-selection {
+    height: 18%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-section {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .top-images img {
+    max-width: 180px;
+  }
+
+  .top-image img {
+    max-width: 100%;
+    max-height: 260px;
+  }
+
+  .bottom-selection {
+    display: none;
+  }
+}

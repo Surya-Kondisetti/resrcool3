@@ -1,0 +1,115 @@
+.home-design {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 2.5rem;
+  padding: 3.5rem 5%;
+  background-color: #E7EDF6;
+  justify-content: center;
+  align-items: stretch;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.left-section,
+.right-section {
+  flex: 1 1 50%;
+  min-width: 0;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.left-section h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #222;
+  margin: 0;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.image-card {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.image-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.right-section .highlight-box {
+  background: linear-gradient(180deg, #063C9D 0%, #2479E9 100%);
+  color: white;
+  padding: 2.25rem 2rem;
+  border-radius: 20px;
+  font-weight: 500;
+  font-family: "Kumbh Sans", sans-serif;
+  box-shadow: 0 6px 20px rgba(6, 60, 157, 0.18);
+}
+
+.right-section .highlight-box p {
+  font-family: "Kumbh Sans", sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.image-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.image-card.small {
+  aspect-ratio: 4 / 3;
+}
+
+.small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tablet & Mobile (≤991.98px) */
+@media (max-width: 991.98px) {
+  .home-design {
+    flex-direction: column;
+    padding: 2.5rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .left-section,
+  .right-section {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .right-section .highlight-box {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+/* Mobile (≤575.98px) */
+@media (max-width: 575.98px) {
+  .home-design {
+    padding: 1.75rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .right-section .highlight-box {
+    padding: 1.35rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  .image-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

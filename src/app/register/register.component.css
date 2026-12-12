@@ -1,0 +1,15 @@
+.register-page {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.register-page .row {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.register-card {
+  border-radius: 16px;
+}

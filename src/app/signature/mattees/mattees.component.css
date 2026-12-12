@@ -1,0 +1,36 @@
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1.5rem;
+  background-color: #002b5c;
+  padding: 40px 24px;
+  color: white;
+  font-family: "Kumbh Sans", sans-serif;
+  text-align: center;
+}
+
+.card1 {
+  padding: 20px;
+}
+
+.card1 h2 {
+  color: #00aaff;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  margin-bottom: 16px;
+  font-weight: 400;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.subtitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #ffffff;
+  margin-bottom: 24px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.explore-link {
+  color: #00aaff;
+  text-decoration: underline;
+  font-weight: 400;
+  font-family: "Kumbh Sans", sans-serif;
+}

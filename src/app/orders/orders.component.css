@@ -1,0 +1,29 @@
+.orders-page {
+  min-height: calc(100vh - 200px);
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.order-card {
+  border-radius: 12px;
+  border: 1px solid #e6eaf1;
+}
+
+.order-meta {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.order-item-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.order-id,
+.order-payment,
+.item-name {
+  overflow-wrap: anywhere;
+}

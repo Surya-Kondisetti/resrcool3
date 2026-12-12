@@ -1,0 +1,104 @@
+.style-section {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 2.5rem 2rem;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1320px;
+  margin: 2rem auto;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-content {
+  flex: 1 1 54%;
+  min-width: 0;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-content h1 {
+  font-size: clamp(1.75rem, 3.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-content > p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #555;
+  margin-bottom: 26px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-item h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.text-item p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.image-placeholder {
+  flex: 1 1 42%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-placeholder img {
+  max-width: 90%;
+  height: auto;
+  display: block;
+}
+
+/* Tablet & Small Laptop (≤991.98px) */
+@media (max-width: 991.98px) {
+  .style-section {
+    flex-direction: column;
+    padding: 2rem 1.25rem;
+    margin: 1rem auto;
+    gap: 2rem;
+  }
+
+  .text-content,
+  .image-placeholder {
+    flex: none;
+    width: 100%;
+  }
+
+  .image-placeholder img {
+    max-width: 75%;
+  }
+}
+
+/* Mobile (≤575.98px) */
+@media (max-width: 575.98px) {
+  .style-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .text-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .image-placeholder img {
+    max-width: 90%;
+  }
+}

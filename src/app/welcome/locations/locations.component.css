@@ -1,0 +1,108 @@
+.delivery-wrapper {
+  background-color: #fff;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  max-width: 1320px;
+  margin: 3rem auto;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.delivery-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.delivery-text {
+  flex: 1 1 48%;
+  min-width: 0;
+}
+
+.delivery-text h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.2;
+  color: #1c1c1c;
+  font-family: "Kumbh Sans", sans-serif;
+  margin-bottom: 1rem;
+}
+
+.delivery-text .description {
+  max-width: 520px;
+  font-size: 1rem;
+  color: #6c757d;
+  line-height: 1.75;
+  padding: 4px 0;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.delivery-text .btn-primary {
+  background-color: #0066ff;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.delivery-text .btn-primary:hover {
+  background-color: #0056d2;
+}
+
+.delivery-map {
+  flex: 1 1 48%;
+  display: flex;
+  justify-content: center;
+}
+
+.delivery-map img {
+  max-width: 650px;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Laptop (992px – 1366px) */
+@media (min-width: 992px) and (max-width: 1366px) {
+  .delivery-wrapper {
+    margin: 2.5rem 24px;
+    padding: 2.5rem 2rem;
+  }
+}
+
+/* Tablet & Mobile (≤991.98px) */
+@media (max-width: 991.98px) {
+  .delivery-wrapper {
+    flex-direction: column;
+    text-align: center;
+    margin: 2rem 16px;
+    padding: 2rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .delivery-text .description {
+    max-width: 100%;
+    margin: 0 auto 0.5rem;
+  }
+}
+
+/* Mobile (≤575.98px) */
+@media (max-width: 575.98px) {
+  .delivery-wrapper {
+    margin: 1.5rem 12px;
+    padding: 1.5rem 1rem;
+  }
+
+  .delivery-text .description {
+    font-size: 0.92rem;
+  }
+
+  .delivery-text .btn-primary {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+}

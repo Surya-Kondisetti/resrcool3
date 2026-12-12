@@ -1,0 +1,57 @@
+.sofa-types-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 24px;
+  background-color: white;
+  color: #333;
+  text-align: center;
+}
+
+.sofa-type {
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sofa-type h3 {
+  color: #00aaff;
+  font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  margin-bottom: 12px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.subtitle {
+  color: #666;
+  font-size: clamp(1.15rem, 2vw, 1.85rem);
+  margin-bottom: 24px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.explore-link {
+  color: #00aaff;
+  text-decoration: underline;
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+@media (max-width: 767.98px) {
+  .sofa-types-container {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.25rem;
+    padding: 2.5rem 16px;
+  }
+
+  .sofa-type {
+    padding: 1rem 0.5rem;
+  }
+
+  .subtitle {
+    margin-bottom: 16px;
+  }
+}

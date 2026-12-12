@@ -1,0 +1,298 @@
+.section-wrapper {
+  margin: 4rem auto;
+  padding: 0 24px;
+  max-width: 1440px;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+/* ---------- HEADING ---------- */
+.heading-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.heading-text {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #0f1f3d;
+  margin: 0;
+  white-space: nowrap;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.heading-line {
+  flex-grow: 1;
+  height: 2px;
+  background-color: #838b9c;
+}
+
+.view-all {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #166bdb;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.view-all:hover {
+  text-decoration: underline;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.weekly-top-container {
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+/* ---------- LEFT PROMO IMAGE ---------- */
+.promo-card {
+  flex: 0 0 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.promo-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- PRODUCT CAROUSEL ---------- */
+.carousel-container {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+}
+
+.card-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.card-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 390px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card-container:hover {
+  transform: translateY(-5px);
+}
+
+/* ---------- PRODUCT INFO ---------- */
+.product-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.product-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+  color: #0f1f3d;
+}
+
+.product-price {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.new-price {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: #0066ff;
+  border: none;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-family: "Kumbh Sans", sans-serif;
+  font-weight: 500;
+  margin-top: auto;
+  transition: background-color 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: #004fd1;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: white;
+  border: 1px solid #d5dbe4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  user-select: none;
+  transition: background-color 0.25s ease;
+}
+
+.arrow:hover {
+  background-color: #f3f3f3;
+}
+
+.arrow.left {
+  left: 0;
+}
+
+.arrow.right {
+  right: 0;
+}
+
+.arrow.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Laptop (992px – 1199px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .promo-card {
+    flex: 0 0 260px;
+  }
+
+  .card-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets (576px – 991.98px) */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .section-wrapper {
+    margin: 3rem auto;
+    padding: 0 18px;
+  }
+
+  .weekly-top-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .promo-card {
+    flex: none;
+    width: 100%;
+  }
+
+  .promo-card img {
+    min-height: 240px;
+    max-height: 320px;
+  }
+
+  .card-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-container {
+    min-height: 350px;
+  }
+
+  .product-image {
+    height: 200px;
+  }
+}
+
+/* Mobile (≤575.98px) */
+@media (max-width: 575.98px) {
+  .section-wrapper {
+    margin: 2rem auto;
+    padding: 0 12px;
+  }
+
+  .heading-row {
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .heading-text {
+    font-size: 1.3rem;
+  }
+
+  .weekly-top-container {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .promo-card {
+    flex: none;
+    width: 100%;
+  }
+
+  .promo-card img {
+    min-height: 200px;
+    max-height: 240px;
+  }
+
+  .carousel-container {
+    padding: 0 14px;
+  }
+
+  .card-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-container {
+    min-height: auto;
+  }
+
+  .product-image {
+    height: 200px;
+  }
+
+  .arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.35rem;
+  }
+}

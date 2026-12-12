@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm rounded-navbar">
+  <div class="container-fluid px-2 px-sm-3 px-xl-4">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold m-0" routerLink="/">
+      <img src="../../../assets/navbarlcons/restcool.png" alt="Rest Cool" class="logo-img" />
+    </a>
+
+    <!-- Mobile Quick Actions (Cart + Menu Toggler) -->
+    <div class="d-flex d-lg-none align-items-center gap-2 ms-auto">
+      <a class="nav-link cart-link mobile-cart-link position-relative" routerLink="/cart" aria-label="Cart">
+        <i class="bi bi-cart"></i>
+        <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+      </a>
+      <button
+        class="navbar-toggler border-0"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasNavbar"
+        aria-controls="offcanvasNavbar"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold text-primary mb-0" id="offcanvasNavbarLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-lg-flex justify-content-between align-items-center w-100">
+        <!-- Nav Links -->
+        <ul class="navbar-nav d-flex flex-lg-row flex-column align-items-stretch align-items-lg-center nav-links-list text-center">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" (click)="closeOffcanvas()">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/signature" routerLinkActive="active-link" (click)="closeOffcanvas()">Our Signature</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/aboutus" routerLinkActive="active-link" (click)="closeOffcanvas()">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/product-list" routerLinkActive="active-link" (click)="closeOffcanvas()">Products</a>
+          </li>
+          <li class="nav-item" *ngIf="isLoggedIn">
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active-link" (click)="closeOffcanvas()">Dashboard</a>
+          </li>
+          <li class="nav-item" *ngIf="!isLoggedIn">
+            <a class="nav-link" routerLink="/login" routerLinkActive="active-link" (click)="closeOffcanvas()">Login</a>
+          </li>
+          <li class="nav-item" *ngIf="isLoggedIn">
+            <a class="nav-link" href="#" (click)="logout(); closeOffcanvas(); $event.preventDefault()">Logout</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/gallery" routerLinkActive="active-link" (click)="closeOffcanvas()">Gallery</a>
+          </li>
+        </ul>
+
+        <!-- Search Bar & Cart -->
+        <div class="nav-actions d-flex flex-column flex-lg-row align-items-center gap-2 gap-xl-3 mt-3 mt-lg-0">
+          <div class="search-bar">
+            <i class="bi bi-search me-2 text-secondary"></i>
+            <input type="text" placeholder="Search" aria-label="Search products" (keyup.enter)="onSearch()" />
+          </div>
+
+          <ul class="navbar-nav d-flex flex-lg-row flex-column align-items-center">
+            <li class="nav-item">
+              <a class="nav-link cart-link position-relative" routerLink="/cart" routerLinkActive="active-link" (click)="closeOffcanvas()">
+                <i class="bi bi-cart me-1"></i>
+                <span>Cart</span>
+                <span class="cart-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

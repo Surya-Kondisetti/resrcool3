@@ -1,0 +1,21 @@
+<div class="dashboard">
+  <div class="header">
+    <div class="title">Recent Testimonials</div>
+    <div class="rating-summary">
+      <div class="users">
+        <div class="rating-value">{{ averageRating }}</div>
+        <div class="stars" [innerHTML]="getStars(averageRating)"></div>
+      </div>
+      <div class="subtitle">Average Customers Rating</div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <div class="card" *ngFor="let testimonial of testimonials">
+      <div class="stars" [innerHTML]="getStars(testimonial.rating)"></div>
+      <h3>{{ testimonial.title }}</h3>
+      <p>{{ testimonial.description }}</p>
+      <span class="author">{{ testimonial.author }}</span>
+    </div>
+  </div>
+</div>

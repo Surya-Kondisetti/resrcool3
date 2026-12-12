@@ -1,0 +1,10 @@
+<div class="category-container">
+  <div class="category-wrapper">
+    <div class="category-item text-center" *ngFor="let item of categories" routerLink="/product-list">
+      <div class="circle-img">
+        <img [src]="item.image" [alt]="item.name" />
+      </div>
+      <div class="category-name mt-2">{{ item.name }}</div>
+    </div>
+  </div>
+</div>

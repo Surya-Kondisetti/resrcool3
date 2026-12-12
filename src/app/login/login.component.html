@@ -1,0 +1,93 @@
+<div class="login-container">
+  <div class="login-left">
+    <div class="login-brand">
+      <h1>RestCool</h1>
+      <p>Your premium furniture destination</p>
+    </div>
+    <div class="login-features">
+      <div class="feature">
+        <div class="feature-icon">🛋️</div>
+        <h3>Luxury Furniture</h3>
+        <p>Discover premium quality furniture for every room</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Premium Delivery</h3>
+        <p>Free delivery on orders over ₹5000</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure Shopping</h3>
+        <p>100% secure payment transactions</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to continue your shopping journey</p>
+      </div>
+      
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            placeholder="Enter your email"
+            class="form-control">
+          <div class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <small *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</small>
+            <small *ngIf="loginForm.get('email')?.errors?.['email'] && !loginForm.get('email')?.errors?.['required']">Please enter a valid email</small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            formControlName="password"
+            placeholder="Enter your password"
+            class="form-control"
+            autocomplete="current-password">
+          <div class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <small *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</small>
+            <small *ngIf="loginForm.get('password')?.errors?.['minlength'] && !loginForm.get('password')?.errors?.['required']">Password must be at least 6 characters</small>
+          </div>
+        </div>
+        
+        <div class="forgot-password">
+          <a href="#">Forgot Password?</a>
+        </div>
+        
+        <div class="error-container" *ngIf="errorMessage">
+          <p class="error-text">{{ errorMessage }}</p>
+        </div>
+        
+        <button 
+          type="submit" 
+          class="login-btn"
+          [disabled]="loginForm.invalid || loginForm.pending">
+          Sign In
+        </button>
+        
+        <div class="social-login">
+          <p>Or sign in with</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon">G</a>
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">in</a>
+          </div>
+        </div>
+      </form>
+      
+      <div class="login-footer">
+        <p>Don't have an account? <a routerLink="/register" class="register-link">Register here</a></p>
+      </div>
+    </div>
+  </div>
+</div>

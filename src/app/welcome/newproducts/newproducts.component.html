@@ -1,0 +1,23 @@
+<div class="section-wrapper">
+  <div class="heading-row">
+    <h4 class="heading-text">New Products</h4>
+    <div class="heading-line"></div>
+    <a routerLink="/product-list" class="view-all">View All</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="card-container" *ngFor="let product of products">
+      <img [src]="product.image" [alt]="product.name" class="product-image" />
+      <div class="product-info">
+        <h6 class="product-title">{{ product.name }}</h6>
+        <h6 class="product-subtitle">{{ product.subtitle }}</h6>
+        <div class="product-price">
+          <span class="mrp-price" *ngIf="product.mrp">₹{{ product.mrp | number:'1.0-0' }}</span>
+          <span>₹ {{ product.price | number:'1.0-0' }}.00</span>
+          <span class="discount-badge" *ngIf="product.mrp">50% OFF</span>
+        </div>
+        <button class="btn btn-primary" (click)="onsubmit()"><span>+</span>Explore</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+.firebase
+.git
+.vscode
+server
+.env
+.env.local

@@ -1,0 +1,37 @@
+.not-found-wrapper {
+  min-height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-color: #f6f7f8;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+.not-found-card {
+  text-align: center;
+  background: #ffffff;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  max-width: 480px;
+  width: 100%;
+}
+
+.not-found-card h1 {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 700;
+  color: #00308d;
+  margin-bottom: 0.5rem;
+}
+
+.not-found-card h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: #111;
+  margin-bottom: 0.75rem;
+}
+
+.not-found-card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}

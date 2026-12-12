@@ -1,0 +1,45 @@
+<div class="section-wrapper">
+  <!-- Heading -->
+  <div class="heading-row">
+    <h4 class="heading-text">Weekly Top</h4>
+    <div class="heading-line"></div>
+    <a routerLink="/product-list" class="view-all">View All</a>
+  </div>
+
+  <!-- Weekly Top Layout -->
+  <div class="weekly-top-container">
+    <!-- Left Image -->
+    <div class="promo-card">
+      <img src="assets/weeklyproducts/weekly1.png" alt="Weekly Top" />
+    </div>
+
+    <!-- Product Carousel -->
+    <div class="carousel-container">
+      <button type="button" class="arrow left" (click)="prevSlide()" [class.disabled]="currentIndex === 0" aria-label="Previous products">&#8249;</button>
+
+      <div class="card-wrapper">
+        <div class="card-container" *ngFor="let product of visibleProducts">
+          <img [src]="product.image" [alt]="product.name" class="product-image" />
+          <div class="product-info">
+            <p class="product-title">{{ product.name }}</p>
+            <div class="product-price">
+              <span class="old-price">₹ {{ product.oldPrice.toLocaleString() }}</span>
+              <span class="new-price">₹ {{ product.newPrice.toLocaleString() }}</span>
+            </div>
+            <button class="btn btn-primary" (click)="onsumbit()">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="arrow right"
+        (click)="nextSlide()"
+        [class.disabled]="currentIndex + cardsPerView >= allProducts.length"
+        aria-label="Next products"
+      >
+        &#8250;
+      </button>
+    </div>
+  </div>
+</div>
